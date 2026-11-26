@@ -1,5 +1,6 @@
 title: Portafolio de Emiliano Hernández
 description: Portafolio personal y documentación de proyectos en Ingeniería en Inteligencia Artificial y matemáticas competitivas.
+lang: es
 
 # GitHub Pages: modo recomendado
 remote_theme: just-the-docs/just-the-docs
@@ -30,6 +31,7 @@ search:
 aux_links:
   "Repositorio en GitHub":
     - "https://github.com/Hdz1243"
+aux_links_new_tab: true
 
 # Enlaces
 permalink: pretty

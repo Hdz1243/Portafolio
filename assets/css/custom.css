@@ -1,5 +1,5 @@
 /* === IMPORTACIÓN DE TIPOGRAFÍAS === */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 /* === VARIABLES DE PALETA DE COLORES (GRIS GRAFITO + IDENTIDAD IBERO) === */
 :root {
@@ -15,11 +15,63 @@
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
   color: var(--text-main);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 code, pre, tt {
   font-family: 'JetBrains Mono', monospace !important;
   font-size: 0.9em;
+}
+
+h1, h2, h3,
+.main-content h1,
+.main-content h2,
+.main-content h3 {
+  font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-main);
+}
+
+.main-content h1,
+h1 {
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.main-content h2,
+h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.main-content h3,
+h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.main-content p,
+.main-content li {
+  line-height: 1.7;
+}
+
+.main-content p {
+  margin-bottom: 1rem;
 }
 
 /* === HEADER Y SOLUCIÓN AL CORTE DEL TÍTULO === */
@@ -36,9 +88,11 @@ code, pre, tt {
 
 .side-bar .site-title {
   color: #ffffff !important;
+  font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-weight: 600 !important;
   font-size: 1.05rem !important;
   line-height: 1.3 !important;
+  letter-spacing: -0.01em;
   padding: 0.25rem 0 !important;
   display: flex !important;
   align-items: center !important;
@@ -300,4 +354,407 @@ video {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+/* === COMPONENTES DE LAYOUT DEL PORTAFOLIO === */
+
+/* Hero de presentación (2 columnas: foto/placeholder + intro/bio) */
+.portfolio-hero {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+  padding: 1.75rem;
+  margin: 0 0 2rem 0;
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-top: 4px solid var(--ibero-red);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(30, 41, 59, 0.06);
+}
+
+.portfolio-hero h1,
+.portfolio-hero h2 {
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.portfolio-hero p:last-child {
+  margin-bottom: 0;
+}
+
+.portfolio-hero > img,
+.portfolio-avatar {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  display: block;
+}
+
+/* Contenedor de placeholder para foto de perfil */
+.portfolio-avatar-placeholder {
+  width: 100%;
+  min-height: 180px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  background-color: #F8FAFC;
+  border: 2px dashed rgba(224, 0, 52, 0.5);
+  border-radius: 12px;
+  color: #64748B;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.portfolio-avatar-placeholder strong {
+  color: var(--ibero-red);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 0.82rem;
+}
+
+.portfolio-avatar-placeholder p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  .portfolio-hero {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .portfolio-avatar-placeholder,
+  .portfolio-hero > img,
+  .portfolio-avatar {
+    max-width: 220px;
+  }
+}
+
+/* Etiquetas / badges compactas */
+.portfolio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.68rem;
+  margin: 0.15rem 0.35rem 0.15rem 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--text-main);
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.portfolio-badge--accent {
+  color: var(--ibero-red);
+  background-color: rgba(224, 0, 52, 0.06);
+  border-color: rgba(224, 0, 52, 0.35);
+}
+
+/* Grid responsivo de tarjetas (2 columnas -> 1 columna en móvil) */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+  margin: 1.25rem 0 2rem 0;
+}
+
+@media (max-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tarjetas de contenido y variante con acento IBERO */
+.portfolio-card,
+.portfolio-card--accent {
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 10px rgba(30, 41, 59, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.portfolio-card:hover,
+.portfolio-card--accent:hover {
+  box-shadow: 0 6px 18px rgba(30, 41, 59, 0.08);
+  border-color: #94A3B8;
+}
+
+.portfolio-card--accent {
+  border-left: 4px solid var(--ibero-red);
+}
+
+.portfolio-card--accent:hover {
+  border-left-color: var(--ibero-red);
+}
+
+.portfolio-grid > .portfolio-card,
+.portfolio-grid > .portfolio-card--accent {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.portfolio-card h2,
+.portfolio-card h3,
+.portfolio-card h4,
+.portfolio-card--accent h2,
+.portfolio-card--accent h3,
+.portfolio-card--accent h4 {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.portfolio-card > :last-child,
+.portfolio-card--accent > :last-child {
+  margin-bottom: 0;
+}
+
+/* Fila de metadatos dentro de tarjetas de proyecto */
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  margin: 0.5rem 0 0.9rem 0;
+  font-size: 0.86rem;
+  color: #64748B;
+}
+
+.project-meta p {
+  margin: 0;
+}
+
+.project-meta .portfolio-badge {
+  margin: 0;
+}
+
+.project-meta a {
+  color: var(--link-color);
+  font-weight: 500;
+}
+
+.project-meta a:hover {
+  color: var(--link-hover);
+}
+
+/* Bloque destacado para secciones a completar manualmente */
+.manual-placeholder {
+  background-color: #F8FAFC;
+  border: 2px dashed rgba(224, 0, 52, 0.5);
+  border-radius: 10px;
+  padding: 1.15rem 1.35rem;
+  margin: 1rem 0 1.25rem 0;
+  color: var(--text-main);
+}
+
+.manual-placeholder h2,
+.manual-placeholder h3,
+.manual-placeholder h4 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0;
+  border-bottom: none;
+  color: var(--ibero-red);
+}
+
+.manual-placeholder > strong:first-child,
+.manual-placeholder > p:first-child > strong:first-child,
+.manual-placeholder__label {
+  color: var(--ibero-red);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.manual-placeholder code {
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.manual-placeholder > :last-child {
+  margin-bottom: 0;
+}
+
+.portfolio-card .manual-placeholder:last-child,
+.portfolio-card--accent .manual-placeholder:last-child {
+  margin-bottom: 0;
+}
+
+/* Lista flexible de enlaces/elementos de contacto */
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: stretch;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 1rem 0 1.5rem 0;
+}
+
+.contact-list > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0;
+  width: 100%;
+}
+
+.contact-list > li,
+.contact-list > ul > li,
+.contact-list > a,
+.contact-list__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  margin: 0;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.contact-list > a:hover,
+.contact-list__item:hover {
+  color: var(--link-hover);
+  border-color: var(--ibero-red);
+  background-color: #ffffff;
+}
+
+.contact-list > .manual-placeholder {
+  margin: 0;
+  flex: 1 1 260px;
+}
+
+.contact-list .portfolio-badge {
+  margin: 0;
+}
+
+/* Panel colapsable para ver código fuente (<details class="code-panel">) */
+details.code-panel,
+.code-panel {
+  margin: 1rem 0 1.5rem 0;
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(30, 41, 59, 0.04);
+}
+
+details.code-panel > summary,
+.code-panel > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.15rem;
+  background-color: #F8FAFC;
+  color: var(--text-main);
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+details.code-panel > summary::-webkit-details-marker,
+.code-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.code-panel > summary::after,
+.code-panel > summary::after {
+  content: "\25BE";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.8rem;
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--link-color);
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+details.code-panel[open] > summary,
+.code-panel[open] > summary {
+  border-bottom-color: #E2E8F0;
+}
+
+details.code-panel[open] > summary::after,
+.code-panel[open] > summary::after {
+  content: "\25B4";
+  color: var(--ibero-red);
+  border-color: rgba(224, 0, 52, 0.35);
+}
+
+details.code-panel > summary:hover,
+.code-panel > summary:hover {
+  color: var(--ibero-red);
+}
+
+details.code-panel > summary:hover::after,
+.code-panel > summary:hover::after {
+  color: var(--ibero-red);
+  border-color: rgba(224, 0, 52, 0.35);
+}
+
+details.code-panel > summary:focus-visible,
+.code-panel > summary:focus-visible {
+  outline: 2px solid var(--ibero-red);
+  outline-offset: -2px;
+}
+
+details.code-panel > div.highlighter-rouge,
+details.code-panel > figure.highlight,
+details.code-panel > pre,
+.code-panel > div.highlighter-rouge,
+.code-panel > figure.highlight,
+.code-panel > pre {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+details.code-panel > *:not(summary):not(div.highlighter-rouge):not(figure.highlight):not(pre),
+.code-panel > *:not(summary):not(div.highlighter-rouge):not(figure.highlight):not(pre) {
+  padding: 0.85rem 1.15rem;
+  margin: 0;
 }
