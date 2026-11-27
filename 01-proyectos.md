@@ -50,6 +50,12 @@ Documentación del repositorio **[Logica](https://github.com/Hdz1243/Logica)** (
 
 </div>
 
+{% comment %}
+PLANTILLA PARA FUTUROS PROYECTOS, ARTÍCULOS Y TRABAJOS MERITORIOS
+Para activarla en el futuro:
+1. Elimina las etiquetas de comentario de Liquid que rodean este bloque.
+2. Sustituye el bloque .manual-placeholder por una nueva tarjeta (.portfolio-card) dentro de .portfolio-grid o una nueva sección con los detalles del proyecto, artículo o trabajo meritorio.
+
 <div class="manual-placeholder" markdown="1">
 
 **[COMPLETAR MANUALMENTE — Próximos Proyectos Universitarios, Artículos y Trabajos Meritorios]**
@@ -57,3 +63,4 @@ Documentación del repositorio **[Logica](https://github.com/Hdz1243/Logica)** (
 Este espacio está reservado para incorporar futuros desarrollos de la carrera de Ingeniería en Inteligencia Artificial, artículos técnicos o de divulgación, reportes de investigación y trabajos académicos meritorios conforme avance la licenciatura.
 
 </div>
+{% endcomment %}

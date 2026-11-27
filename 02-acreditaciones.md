@@ -32,6 +32,12 @@ Curso en línea autorizado por **Akamai Technologies, Inc.** e impartido a trav�
 
 </div>
 
+{% comment %}
+PLANTILLA PARA PRÓXIMAS ACREDITACIONES, TALLERES Y CURSOS
+Para agregar nuevas certificaciones o constancias en el futuro:
+1. Elimina las etiquetas de comentario de Liquid que rodean esta sección.
+2. Retira los contenedores <div class="manual-placeholder" markdown="1">...</div> y reemplaza los campos entre corchetes con los datos reales (puedes duplicar la tarjeta .portfolio-card por cada nueva certificación).
+
 ## Próximas Acreditaciones
 
 <div class="portfolio-grid" markdown="1">
@@ -72,3 +78,4 @@ Registra aquí seminarios, bootcamps, congresos o constancias académicas releva
 </div>
 
 </div>
+{% endcomment %}

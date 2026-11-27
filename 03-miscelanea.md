@@ -8,6 +8,14 @@ nav_order: 5
 
 Sección destinada a reunir artículos, ensayos académicos, trabajos meritorios de la carrera y proyectos interdisciplinarios desarrollados fuera de los cursos de programación.
 
+> Próximamente publicaré aquí artículos técnicos, ensayos académicos, trabajos meritorios y proyectos de otras disciplinas.
+
+{% comment %}
+PLANTILLA PARA ARTÍCULOS, TRABAJOS MERITORIOS Y PROYECTOS INTERDISCIPLINARIOS
+Para activar esta sección en el futuro:
+1. Elimina la nota superior (> Próximamente...) y las etiquetas de comentario de Liquid que rodean este bloque.
+2. Reemplaza los campos marcados como [Completar] con tus artículos, reportes o proyectos reales (puedes guardar PDFs en assets/files/ o imágenes en assets/img/).
+
 <div class="portfolio-grid" markdown="1">
 
 <div class="portfolio-card portfolio-card--accent" markdown="1">
@@ -16,19 +24,11 @@ Sección destinada a reunir artículos, ensayos académicos, trabajos meritorios
 
 <span class="portfolio-badge">Investigación</span> <span class="portfolio-badge">Ensayos</span>
 
-<div class="manual-placeholder" markdown="1">
-
-**[COMPLETAR MANUALMENTE]**
-
-Publica aquí artículos, reportes de investigación o trabajos destacados de tu carrera. Puedes guardar versiones PDF en `assets/files/` o imágenes de apoyo en `assets/img/`:
-
-- **Título del trabajo / artículo:** `[COMPLETAR MANUALMENTE]`
-- **Materia o contexto:** `[COMPLETAR MANUALMENTE]`
-- **Fecha:** `[COMPLETAR MANUALMENTE]`
-- **Resumen:** `[COMPLETAR MANUALMENTE]`
-- **Documento / Enlace:** `[COMPLETAR MANUALMENTE]`
-
-</div>
+- **Título del trabajo / artículo:** [Completar]
+- **Materia o contexto:** [Completar]
+- **Fecha:** [Completar]
+- **Resumen:** [Completar]
+- **Documento / Enlace:** [Ver documento (PDF)]({{ '/assets/files/nombre.pdf' | relative_url }})
 
 </div>
 
@@ -38,14 +38,12 @@ Publica aquí artículos, reportes de investigación o trabajos destacados de tu
 
 <span class="portfolio-badge">Interdisciplinario</span>
 
-<div class="manual-placeholder" markdown="1">
-
-**[COMPLETAR MANUALMENTE]**
-
-Espacio reservado para iniciativas personales, divulgación, docencia, diseño o proyectos de otras áreas académicas y no académicas que quieras compartir en tu portafolio.
-
-</div>
+- **Proyecto / Iniciativa:** [Completar]
+- **Área (divulgación, docencia, diseño u otra disciplina):** [Completar]
+- **Descripción:** [Completar]
+- **Enlace o evidencia:** [Completar]
 
 </div>
 
 </div>
+{% endcomment %}

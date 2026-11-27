@@ -103,6 +103,12 @@ print(f'En el mejor de los casos (percentil 90) terminaste con ${r3:,.2f}')
 
 </div>
 
+{% comment %}
+PLANTILLA PARA FUTUROS PROYECTOS DE PROGRAMACIÓN (C, PYTHON, ETC.)
+Para agregar un nuevo proyecto en el futuro:
+1. Elimina las etiquetas de comentario de Liquid que rodean este bloque.
+2. Reemplaza el contenido con una nueva sección (## Nombre del proyecto) y una tarjeta <div class="portfolio-card" markdown="1"> siguiendo la estructura del proyecto anterior (descripción, metadatos del repositorio y bloque <details class="code-panel"> opcional).
+
 <div class="manual-placeholder" markdown="1">
 
 **[COMPLETAR MANUALMENTE — Futuros Proyectos de Programación]**
@@ -110,3 +116,4 @@ print(f'En el mejor de los casos (percentil 90) terminaste con ${r3:,.2f}')
 Espacio reservado para documentar nuevos proyectos en **C**, **Python** u otros lenguajes desarrollados a lo largo de la carrera (estructuras de datos, algoritmos, sistemas o aplicaciones de inteligencia artificial).
 
 </div>
+{% endcomment %}
