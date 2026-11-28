@@ -71,11 +71,11 @@ Registro de certificaciones técnicas, insignias digitales y constancias académ
 
 <div class="portfolio-card" markdown="1">
 
-### [Olimpiadas de Matemáticas]({{ '/02-matematicas-competitivas/' | relative_url }})
+### [Competencias]({{ '/competencias/' | relative_url }})
 
-Listas de entrenamiento escritas en LaTeX, apuntes de teoría de números, combinatoria, geometría y álgebra, además del resumen de mi trayectoria en certámenes nacionales e internacionales.
+Participaciones y reconocimientos en competencias técnicas y matemáticas: **Hackathon de IA para el Bien Común** (3.er lugar por equipos con el proyecto **Tlali**) y **Olimpiadas de Matemáticas** (listas de entrenamiento en LaTeX y trayectoria en certámenes).
 
-[Ver Olimpiadas →]({{ '/02-matematicas-competitivas/' | relative_url }})
+[Ver Competencias →]({{ '/competencias/' | relative_url }})
 
 </div>
 

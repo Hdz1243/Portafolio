@@ -1,7 +1,9 @@
 ---
 layout: default
 title: Olimpiadas de Matemáticas
-nav_order: 4
+parent: Competencias
+nav_order: 2
+permalink: /competencias/olimpiadas-matematicas/
 ---
 
 # Olimpiadas de Matemáticas

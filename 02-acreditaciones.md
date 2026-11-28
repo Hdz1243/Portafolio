@@ -13,17 +13,13 @@ Espacio dedicado a documentar certificaciones técnicas, constancias de cursos e
 
 <div class="portfolio-card portfolio-card--accent" markdown="1">
 
-### Acreditación de Akamai
+### Networking Fundamentals
 
-<span class="portfolio-badge">Akamai Technologies, Inc.</span> <span class="portfolio-badge">Coursera</span> <span class="portfolio-badge">Oct 4, 2026</span>
+Curso en línea autorizado por **Akamai Technologies, Inc.** e impartido a través de **Coursera**.
 
-Curso en línea autorizado por **Akamai Technologies, Inc.** e impartido a través de **Coursera**, completado satisfactoriamente por **Emiliano Hernández Barranco**.
-
-- **Curso:** **Networking Fundamentals**
-- **Emisor:** **Akamai Technologies, Inc.** (*Akamai Technical Academy*) a través de **Coursera**
-- **Instructor:** **Shadow P. Farrell** (*(ATA) Instructor, Akamai Technical Academy*)
-- **Titular:** **Emiliano Hernández Barranco**
-- **Fecha de emisión:** **4 de octubre de 2026** (`Oct 4, 2026`)
+- **Curso:** Networking Fundamentals
+- **Emisor:** Akamai Technologies, Inc. (vía Coursera)
+- **Fecha de emisión:** 4 de octubre de 2026
 - **Verificación oficial:** [https://coursera.org/verify/6AQMX582EBFZ](https://coursera.org/verify/6AQMX582EBFZ) (ID: `6AQMX582EBFZ`)
 
 [Ver / Descargar certificado (PDF)]({{ '/assets/files/akamai-networking-fundamentals.pdf' | relative_url }})
