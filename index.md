@@ -5,15 +5,6 @@ nav_order: 1
 ---
 
 <div class="portfolio-hero" markdown="1">
-<div class="portfolio-avatar-placeholder" markdown="1">
-
-**[COMPLETAR MANUALMENTE]**
-
-Foto de perfil pendiente. Guarda tu imagen en `assets/img/perfil.jpg` y reemplaza este bloque por:
-
-`<img src="{% raw %}{{ '/assets/img/perfil.jpg' | relative_url }}{% endraw %}" alt="Emiliano Hernández Barranco">`
-
-</div>
 <div markdown="1">
 
 # Emiliano Hernández Barranco
@@ -24,6 +15,7 @@ Foto de perfil pendiente. Guarda tu imagen en `assets/img/perfil.jpg` y reemplaz
   <span class="portfolio-badge">IBERO • Ing. en Inteligencia Artificial</span>
   <span class="portfolio-badge">Matemáticas Competitivas</span>
   <span class="portfolio-badge">Python</span>
+  <span class="portfolio-badge">C</span>
 </div>
 
 </div>
@@ -61,7 +53,7 @@ Redacta aquí una breve presentación personal (1 o 2 párrafos) sobre tu trayec
 
 ### [Proyectos]({{ '/proyectos/' | relative_url }})
 
-Documentación técnica de ejercicios y desarrollos en **Python** organizados por materia: *Programación* (simulación de Monte Carlo en `Pensamiento`) y *Matemáticas Discretas* (grafos del Metro CDMX, búsqueda BFS y recursión en `Logica`). Espacio preparado para futuros proyectos en Python, C y otras herramientas de la carrera.
+Documentación técnica de proyectos y desarrollos organizados a lo largo de los **8 semestres** de la carrera, comenzando en el **1.er Semestre** con *Pensamiento de Ingeniería* (Python — `Pensamiento`), *Fundamentos de Programación* (C — Simulador de pagos en tarjetas de crédito) y *Matemáticas Discretas* (Python — `Logica`).
 
 [Explorar Proyectos →]({{ '/proyectos/' | relative_url }})
 

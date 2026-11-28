@@ -1,12 +1,13 @@
 ---
 layout: default
-title: Programación
-parent: Proyectos
+title: Pensamiento de Ingeniería
+grand_parent: Proyectos
+parent: Primer Semestre
 nav_order: 1
-permalink: /proyectos/programacion/
+permalink: /proyectos/semestre-1/pensamiento-ingenieria/
 ---
 
-# Programación
+# Pensamiento de Ingeniería
 
 <div class="portfolio-card portfolio-card--accent" markdown="1">
 

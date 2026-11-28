@@ -8,59 +8,110 @@ permalink: /proyectos/
 
 # Proyectos
 
-En esta sección reúno mis proyectos y ejercicios de programación desarrollados durante la carrera de **Ingeniería en Inteligencia Artificial**, organizados por área académica. Cada repositorio documenta la motivación matemática o algorítmica, la implementación en Python y el código fuente completo.
+En esta sección reúno los proyectos, prácticas y ejercicios desarrollados a lo largo de los **8 semestres** de la licenciatura en **Ingeniería en Inteligencia Artificial** (IBERO). Cada semestre agrupa las materias cursadas con la documentación de sus algoritmos, implementaciones y código fuente.
 
 <div class="portfolio-grid" markdown="1">
 
 <div class="portfolio-card portfolio-card--accent" markdown="1">
 
-<span class="portfolio-badge">Python · Simulación</span>
+<span class="portfolio-badge portfolio-badge--accent">En curso · 3 materias</span>
 
-## [Programación]({{ '/proyectos/programacion/' | relative_url }})
+## [Primer Semestre]({{ '/proyectos/semestre-1/' | relative_url }})
 
-Documentación del repositorio **[Pensamiento](https://github.com/Hdz1243/Pensamiento)** (*Ejercicios de la clase de Pensamiento de Ingeniería*). Incluye el simulador financiero `monte_carlo.py`, basado en movimiento browniano geométrico para proyectar 1,000 trayectorias de inversión, visualizarlas con `matplotlib` y estimar percentiles con `numpy`.
-
-<div class="project-meta" markdown="1">
-
-**Repositorio:** [Hdz1243/Pensamiento](https://github.com/Hdz1243/Pensamiento) · **Licencia:** GPL-3.0
-
-</div>
-
-[Ver proyectos de Programación →]({{ '/proyectos/programacion/' | relative_url }})
-
-</div>
-
-<div class="portfolio-card portfolio-card--accent" markdown="1">
-
-<span class="portfolio-badge">Python · Grafos y Recursión</span>
-
-## [Matemáticas Discretas]({{ '/proyectos/matematicas-discretas/' | relative_url }})
-
-Documentación del repositorio **[Logica](https://github.com/Hdz1243/Logica)** (*Ejercicios de la clase de Lógica y Matemáticas Discretas*). Reúne tres programas en Python: búsqueda de rutas mínimas en el Metro de la CDMX mediante BFS (`BFS Estaciones CDMX.py`), visualización de la red con `NetworkX` (`Estaciones CDMX.py`) y algoritmos recursivos DFS/combinatoria (`Ejercicios Recursiones.py`).
+Proyectos iniciales de programación, simulación y estructuras discretas: **Pensamiento de Ingeniería** (Python), **Fundamentos de Programación** (C) y **Matemáticas Discretas** (Python).
 
 <div class="project-meta" markdown="1">
 
-**Repositorio:** [Hdz1243/Logica](https://github.com/Hdz1243/Logica) · **Licencia:** GPL-3.0
+**Lenguajes:** Python, C · **Materias:** 3
 
 </div>
 
-[Ver proyectos de Matemáticas Discretas →]({{ '/proyectos/matematicas-discretas/' | relative_url }})
+[Explorar Primer Semestre →]({{ '/proyectos/semestre-1/' | relative_url }})
+
+</div>
+
+<div class="portfolio-card" markdown="1">
+
+<span class="portfolio-badge">Próximamente</span>
+
+## [Segundo Semestre]({{ '/proyectos/semestre-2/' | relative_url }})
+
+Espacio reservado para las materias y proyectos del segundo semestre de Ingeniería en Inteligencia Artificial.
+
+[Ver Segundo Semestre →]({{ '/proyectos/semestre-2/' | relative_url }})
+
+</div>
+
+<div class="portfolio-card" markdown="1">
+
+<span class="portfolio-badge">Próximamente</span>
+
+## [Tercer Semestre]({{ '/proyectos/semestre-3/' | relative_url }})
+
+Espacio reservado para las materias y proyectos del tercer semestre de Ingeniería en Inteligencia Artificial.
+
+[Ver Tercer Semestre →]({{ '/proyectos/semestre-3/' | relative_url }})
+
+</div>
+
+<div class="portfolio-card" markdown="1">
+
+<span class="portfolio-badge">Próximamente</span>
+
+## [Cuarto Semestre]({{ '/proyectos/semestre-4/' | relative_url }})
+
+Espacio reservado para las materias y proyectos del cuarto semestre de Ingeniería en Inteligencia Artificial.
+
+[Ver Cuarto Semestre →]({{ '/proyectos/semestre-4/' | relative_url }})
+
+</div>
+
+<div class="portfolio-card" markdown="1">
+
+<span class="portfolio-badge">Próximamente</span>
+
+## [Quinto Semestre]({{ '/proyectos/semestre-5/' | relative_url }})
+
+Espacio reservado para las materias y proyectos del quinto semestre de Ingeniería en Inteligencia Artificial.
+
+[Ver Quinto Semestre →]({{ '/proyectos/semestre-5/' | relative_url }})
+
+</div>
+
+<div class="portfolio-card" markdown="1">
+
+<span class="portfolio-badge">Próximamente</span>
+
+## [Sexto Semestre]({{ '/proyectos/semestre-6/' | relative_url }})
+
+Espacio reservado para las materias y proyectos del sexto semestre de Ingeniería en Inteligencia Artificial.
+
+[Ver Sexto Semestre →]({{ '/proyectos/semestre-6/' | relative_url }})
+
+</div>
+
+<div class="portfolio-card" markdown="1">
+
+<span class="portfolio-badge">Próximamente</span>
+
+## [Séptimo Semestre]({{ '/proyectos/semestre-7/' | relative_url }})
+
+Espacio reservado para las materias y proyectos del séptimo semestre de Ingeniería en Inteligencia Artificial.
+
+[Ver Séptimo Semestre →]({{ '/proyectos/semestre-7/' | relative_url }})
+
+</div>
+
+<div class="portfolio-card" markdown="1">
+
+<span class="portfolio-badge">Próximamente</span>
+
+## [Octavo Semestre]({{ '/proyectos/semestre-8/' | relative_url }})
+
+Espacio reservado para las materias y proyectos del octavo semestre de Ingeniería en Inteligencia Artificial.
+
+[Ver Octavo Semestre →]({{ '/proyectos/semestre-8/' | relative_url }})
 
 </div>
 
 </div>
-
-{% comment %}
-PLANTILLA PARA FUTUROS PROYECTOS, ARTÍCULOS Y TRABAJOS MERITORIOS
-Para activarla en el futuro:
-1. Elimina las etiquetas de comentario de Liquid que rodean este bloque.
-2. Sustituye el bloque .manual-placeholder por una nueva tarjeta (.portfolio-card) dentro de .portfolio-grid o una nueva sección con los detalles del proyecto, artículo o trabajo meritorio.
-
-<div class="manual-placeholder" markdown="1">
-
-**[COMPLETAR MANUALMENTE — Próximos Proyectos Universitarios, Artículos y Trabajos Meritorios]**
-
-Este espacio está reservado para incorporar futuros desarrollos de la carrera de Ingeniería en Inteligencia Artificial, artículos técnicos o de divulgación, reportes de investigación y trabajos académicos meritorios conforme avance la licenciatura.
-
-</div>
-{% endcomment %}

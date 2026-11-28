@@ -1,9 +1,10 @@
 ---
 layout: default
 title: Matemáticas Discretas
-parent: Proyectos
-nav_order: 2
-permalink: /proyectos/matematicas-discretas/
+grand_parent: Proyectos
+parent: Primer Semestre
+nav_order: 3
+permalink: /proyectos/semestre-1/matematicas-discretas/
 ---
 
 # Matemáticas Discretas
