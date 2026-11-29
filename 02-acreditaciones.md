@@ -17,7 +17,6 @@ Espacio dedicado a documentar certificaciones técnicas, constancias de cursos e
 
 Curso en línea autorizado por **Akamai Technologies, Inc.** e impartido a través de **Coursera**.
 
-- **Curso:** Networking Fundamentals
 - **Emisor:** Akamai Technologies, Inc. (vía Coursera)
 - **Fecha de emisión:** 4 de octubre de 2026
 - **Verificación oficial:** [https://coursera.org/verify/6AQMX582EBFZ](https://coursera.org/verify/6AQMX582EBFZ) (ID: `6AQMX582EBFZ`)

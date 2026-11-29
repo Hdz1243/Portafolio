@@ -10,7 +10,7 @@ permalink: /competencias/hackathon-tlali/
 
 <div class="portfolio-card portfolio-card--accent" markdown="1">
 
-### Proyecto Tlali — 3.er lugar por equipos
+### Proyecto Tlalli — 3.er lugar por equipos
 
 Participación por equipos en la categoría de **IA para el Medio Ambiente** con el proyecto **Tlalli**, desarrollado mediante agentes en la plataforma **Saptiva**, obteniendo el **tercer lugar** general de la competencia y el mejor resultado de su categoría.
 
@@ -22,6 +22,6 @@ Participación por equipos en la categoría de **IA para el Medio Ambiente** con
 
 [Ver / Descargar comprobante (PDF)]({{ '/assets/files/comprobante-hackathon-tlali.pdf' | relative_url }})
 
-<iframe src="{{ '/assets/files/comprobante-hackathon-tlali.pdf' | relative_url }}" width="100%" height="620" title="Comprobante Hackathon de IA para el Bien Común - Proyecto Tlali" style="border: 1px solid #E2E8F0; border-radius: 8px; margin-top: 0.75rem;"></iframe>
+<iframe src="{{ '/assets/files/comprobante-hackathon-tlali.pdf' | relative_url }}" width="100%" height="620" title="Comprobante Hackathon de IA para el Bien Común - Proyecto Tlalli" style="border: 1px solid #E2E8F0; border-radius: 8px; margin-top: 0.75rem;"></iframe>
 
 </div>

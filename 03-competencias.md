@@ -14,9 +14,9 @@ Registro de participaciones y reconocimientos en hackathons, olimpiadas de matem
 
 <div class="portfolio-card portfolio-card--accent" markdown="1">
 
-## [Hackathon de IA — Tlali]({{ '/competencias/hackathon-tlali/' | relative_url }})
+## [Hackathon de IA — Tlalli]({{ '/competencias/hackathon-tlali/' | relative_url }})
 
-Participación por equipos en el **Hackathon de IA para el Bien Común** (IBERO CDMX · Saptiva AI) con el proyecto **Tlali**, obteniendo el **tercer lugar** general y el primer lugar en la categoría de IA para el Medio Ambiente.
+Participación por equipos en el **Hackathon de IA para el Bien Común** (IBERO CDMX · Saptiva AI) con el proyecto **Tlalli**, obteniendo el **tercer lugar** general y el primer lugar en la categoría de IA para el Medio Ambiente.
 
 [Ver comprobante y detalles →]({{ '/competencias/hackathon-tlali/' | relative_url }})
 

@@ -41,7 +41,7 @@ Proyecto final desarrollado en lenguaje C: simulador interactivo de pagos e inte
 
 <div class="project-meta" markdown="1">
 
-**Proyecto:** Simulador de pagos en tarjetas de crédito · **Lenguaje:** C
+**Repositorio:** [Hdz1243/Fundamentos-de-Programacion](https://github.com/Hdz1243/Fundamentos-de-Programacion) · **Lenguaje:** C
 
 </div>
 

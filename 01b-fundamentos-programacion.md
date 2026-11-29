@@ -17,10 +17,7 @@ permalink: /proyectos/semestre-1/fundamentos-programacion/
 
 * **Lenguaje:** C (`stdio.h`, `string.h`, `stdlib.h`, `math.h`)
 * **Descripción:** *Proyecto final de la asignatura: simulador interactivo en consola para analizar pagos, intereses, IVA y anualidades en tarjetas de crédito.*
-* **Repositorio:** En proceso de publicación en GitHub.
-{% comment %}
 * **Repositorio:** [https://github.com/Hdz1243/Fundamentos-de-Programacion](https://github.com/Hdz1243/Fundamentos-de-Programacion)
-{% endcomment %}
 
 </div>
 
@@ -45,7 +42,7 @@ El proyecto final implementa en **lenguaje C** un **simulador interactivo de pag
 
 <div class="project-meta" markdown="1">
 
-**Archivos fuente:** `Proyecto Fundamentos de Programacion.c` · `TDC Datos.txt` · **Lenguaje:** C
+**Archivos fuente:** `Proyecto Fundamentos de Programacion.c` · `TDC Datos.txt` · **Repositorio:** [Hdz1243/Fundamentos-de-Programacion](https://github.com/Hdz1243/Fundamentos-de-Programacion) · **Lenguaje:** C
 
 </div>
 
