@@ -8,9 +8,9 @@ permalink: /proyectos/semestre-4/
 
 # Cuarto Semestre
 
-Esta página concentrará las materias, prácticas y proyectos desarrollados durante el cuarto semestre de Ingeniería en Inteligencia Artificial.
+Esta página concentrará las prácticas y proyectos desarrollados en las materias del cuarto semestre de Ingeniería en Inteligencia Artificial.
 
-> Próximamente publicaré aquí las materias y proyectos correspondientes al cuarto semestre.
+> Próximamente publicaré aquí los proyectos correspondientes al cuarto semestre.
 
 {% comment %}
 PLANTILLA PARA ACTIVAR MATERIAS DEL CUARTO SEMESTRE

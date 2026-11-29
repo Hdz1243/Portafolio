@@ -8,9 +8,9 @@ permalink: /proyectos/semestre-2/
 
 # Segundo Semestre
 
-Esta página concentrará las materias, prácticas y proyectos desarrollados durante el segundo semestre de Ingeniería en Inteligencia Artificial.
+Esta página concentrará las prácticas y proyectos desarrollados en las materias del segundo semestre de Ingeniería en Inteligencia Artificial.
 
-> Próximamente publicaré aquí las materias y proyectos correspondientes al segundo semestre.
+> Próximamente publicaré aquí los proyectos correspondientes al segundo semestre.
 
 {% comment %}
 PLANTILLA PARA ACTIVAR MATERIAS DEL SEGUNDO SEMESTRE

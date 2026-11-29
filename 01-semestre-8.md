@@ -8,9 +8,9 @@ permalink: /proyectos/semestre-8/
 
 # Octavo Semestre
 
-Esta página concentrará las materias, prácticas y proyectos desarrollados durante el octavo semestre de Ingeniería en Inteligencia Artificial.
+Esta página concentrará las prácticas y proyectos desarrollados en las materias del octavo semestre de Ingeniería en Inteligencia Artificial.
 
-> Próximamente publicaré aquí las materias y proyectos correspondientes al octavo semestre.
+> Próximamente publicaré aquí los proyectos correspondientes al octavo semestre.
 
 {% comment %}
 PLANTILLA PARA ACTIVAR MATERIAS DEL OCTAVO SEMESTRE

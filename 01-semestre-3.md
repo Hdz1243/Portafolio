@@ -8,9 +8,9 @@ permalink: /proyectos/semestre-3/
 
 # Tercer Semestre
 
-Esta página concentrará las materias, prácticas y proyectos desarrollados durante el tercer semestre de Ingeniería en Inteligencia Artificial.
+Esta página concentrará las prácticas y proyectos desarrollados en las materias del tercer semestre de Ingeniería en Inteligencia Artificial.
 
-> Próximamente publicaré aquí las materias y proyectos correspondientes al tercer semestre.
+> Próximamente publicaré aquí los proyectos correspondientes al tercer semestre.
 
 {% comment %}
 PLANTILLA PARA ACTIVAR MATERIAS DEL TERCER SEMESTRE

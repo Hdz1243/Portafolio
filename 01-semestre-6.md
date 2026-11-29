@@ -8,9 +8,9 @@ permalink: /proyectos/semestre-6/
 
 # Sexto Semestre
 
-Esta página concentrará las materias, prácticas y proyectos desarrollados durante el sexto semestre de Ingeniería en Inteligencia Artificial.
-
-> Próximamente publicaré aquí las materias y proyectos correspondientes al sexto semestre.
+Esta página concentrará las prácticas y proyectos desarrollados en las materias del sexto semestre de Ingeniería en Inteligencia Artificial.
+                                    
+> Próximamente publicaré aquí los proyectos correspondientes al sexto semestre.
 
 {% comment %}
 PLANTILLA PARA ACTIVAR MATERIAS DEL SEXTO SEMESTRE

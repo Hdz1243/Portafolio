@@ -8,9 +8,9 @@ permalink: /proyectos/semestre-7/
 
 # Séptimo Semestre
 
-Esta página concentrará las materias, prácticas y proyectos desarrollados durante el séptimo semestre de Ingeniería en Inteligencia Artificial.
+Esta página concentrará las prácticas y proyectos desarrollados en las materias del séptimo semestre de Ingeniería en Inteligencia Artificial.
 
-> Próximamente publicaré aquí las materias y proyectos correspondientes al séptimo semestre.
+> Próximamente publicaré aquí los proyectos correspondientes al séptimo semestre.
 
 {% comment %}
 PLANTILLA PARA ACTIVAR MATERIAS DEL SÉPTIMO SEMESTRE

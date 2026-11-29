@@ -8,9 +8,9 @@ permalink: /proyectos/semestre-5/
 
 # Quinto Semestre
 
-Esta página concentrará las materias, prácticas y proyectos desarrollados durante el quinto semestre de Ingeniería en Inteligencia Artificial.
+Esta página concentrará las prácticas y proyectos desarrollados en las materias del quinto semestre de Ingeniería en Inteligencia Artificial.
 
-> Próximamente publicaré aquí las materias y proyectos correspondientes al quinto semestre.
+> Próximamente publicaré aquí los proyectos correspondientes al quinto semestre.
 
 {% comment %}
 PLANTILLA PARA ACTIVAR MATERIAS DEL QUINTO SEMESTRE

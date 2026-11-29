@@ -24,11 +24,10 @@ nav_order: 1
 ## Biografía
 
 <div class="portfolio-card" markdown="1">
-<div class="manual-placeholder" markdown="1">
 
-**[COMPLETAR MANUALMENTE]**
+Actualmente soy estudiante de primer semestre; formo parte de la comunidad Semillero Ibero, particularmente en los grupos de **Inteligencia Artificial** y **Cloud y Datos**. Esta comunidad busca impulsar el crecimiento conjunto entre alumnos, pues entre todos compartimos nuestra experiencia y aprendemos los unos de los otros. Asimismo, este es uno de los grupos representativos de la Universidad Iberoamericana para participar en competencias de tecnología.
 
-Redacta aquí una breve presentación personal (1 o 2 párrafos) sobre tu trayectoria académica en Ingeniería en Inteligencia Artificial en la Universidad Iberoamericana, tu experiencia en olimpiadas y matemáticas competitivas, y tus principales áreas de interés técnico (por ejemplo, aprendizaje automático, algoritmia, modelado estocástico o teoría de grafos).
+Me interesan mucho las matemáticas y la tecnología (razón por la cual elegí la carrera de Ingeniería en Inteligencia Artificial). Desde primaria participé en diversos concursos a nivel nacional e internacional, como la OMMEB, IMC, OMM e IMO (la olimpiada de matemáticas más prestigiosa a nivel internacional). En mi tiempo libre me gusta jugar billar, tenis de mesa o ajedrez.
 
 </div>
 </div>
@@ -73,7 +72,7 @@ Registro de certificaciones técnicas, insignias digitales y constancias académ
 
 ### [Competencias]({{ '/competencias/' | relative_url }})
 
-Participaciones y reconocimientos en competencias técnicas y matemáticas: **Hackathon de IA para el Bien Común** (3.er lugar por equipos con el proyecto **Tlali**) y **Olimpiadas de Matemáticas** (listas de entrenamiento en LaTeX y trayectoria en certámenes).
+Participaciones y reconocimientos en competencias técnicas y matemáticas: **Hackathon de IA para el Bien Común** (3.er lugar por equipos con el proyecto **Tlalli**) y **Olimpiadas de Matemáticas** (listas de entrenamiento en LaTeX y trayectoria en certámenes).
 
 [Ver Competencias →]({{ '/competencias/' | relative_url }})
 
