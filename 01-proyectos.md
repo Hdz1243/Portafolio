@@ -36,7 +36,7 @@ Proyectos iniciales de programación, simulación y estructuras discretas: **Pen
 
 ## [Segundo Semestre]({{ '/proyectos/semestre-2/' | relative_url }})
 
-Espacio reservado para las materias y proyectos del segundo semestre de Ingeniería en Inteligencia Artificial.
+Espacio reservado para los proyectos del segundo semestre de Ingeniería en Inteligencia Artificial.
 
 [Ver Segundo Semestre →]({{ '/proyectos/semestre-2/' | relative_url }})
 
@@ -48,7 +48,7 @@ Espacio reservado para las materias y proyectos del segundo semestre de Ingenier
 
 ## [Tercer Semestre]({{ '/proyectos/semestre-3/' | relative_url }})
 
-Espacio reservado para las materias y proyectos del tercer semestre de Ingeniería en Inteligencia Artificial.
+Espacio reservado para los proyectos del tercer semestre de Ingeniería en Inteligencia Artificial.
 
 [Ver Tercer Semestre →]({{ '/proyectos/semestre-3/' | relative_url }})
 
@@ -60,7 +60,7 @@ Espacio reservado para las materias y proyectos del tercer semestre de Ingenier�
 
 ## [Cuarto Semestre]({{ '/proyectos/semestre-4/' | relative_url }})
 
-Espacio reservado para las materias y proyectos del cuarto semestre de Ingeniería en Inteligencia Artificial.
+Espacio reservado para los proyectos del cuarto semestre de Ingeniería en Inteligencia Artificial.
 
 [Ver Cuarto Semestre →]({{ '/proyectos/semestre-4/' | relative_url }})
 
@@ -72,7 +72,7 @@ Espacio reservado para las materias y proyectos del cuarto semestre de Ingenier�
 
 ## [Quinto Semestre]({{ '/proyectos/semestre-5/' | relative_url }})
 
-Espacio reservado para las materias y proyectos del quinto semestre de Ingeniería en Inteligencia Artificial.
+Espacio reservado para los proyectos del quinto semestre de Ingeniería en Inteligencia Artificial.
 
 [Ver Quinto Semestre →]({{ '/proyectos/semestre-5/' | relative_url }})
 
@@ -84,7 +84,7 @@ Espacio reservado para las materias y proyectos del quinto semestre de Ingenier�
 
 ## [Sexto Semestre]({{ '/proyectos/semestre-6/' | relative_url }})
 
-Espacio reservado para las materias y proyectos del sexto semestre de Ingeniería en Inteligencia Artificial.
+Espacio reservado para los proyectos del sexto semestre de Ingeniería en Inteligencia Artificial.
 
 [Ver Sexto Semestre →]({{ '/proyectos/semestre-6/' | relative_url }})
 
@@ -96,7 +96,7 @@ Espacio reservado para las materias y proyectos del sexto semestre de Ingenierí
 
 ## [Séptimo Semestre]({{ '/proyectos/semestre-7/' | relative_url }})
 
-Espacio reservado para las materias y proyectos del séptimo semestre de Ingeniería en Inteligencia Artificial.
+Espacio reservado para los proyectos del séptimo semestre de Ingeniería en Inteligencia Artificial.
 
 [Ver Séptimo Semestre →]({{ '/proyectos/semestre-7/' | relative_url }})
 
@@ -108,7 +108,7 @@ Espacio reservado para las materias y proyectos del séptimo semestre de Ingenie
 
 ## [Octavo Semestre]({{ '/proyectos/semestre-8/' | relative_url }})
 
-Espacio reservado para las materias y proyectos del octavo semestre de Ingeniería en Inteligencia Artificial.
+Espacio reservado para los proyectos del octavo semestre de Ingeniería en Inteligencia Artificial.
 
 [Ver Octavo Semestre →]({{ '/proyectos/semestre-8/' | relative_url }})
 

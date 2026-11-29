@@ -6,9 +6,9 @@ nav_order: 5
 
 # Misceláneo: Artículos y Trabajos Meritorios
 
-Sección destinada a reunir artículos, ensayos académicos, trabajos meritorios de la carrera y proyectos interdisciplinarios desarrollados fuera de los cursos de programación.
+Sección destinada a reunir artículos, trabajos meritorios de la carrera y proyectos interdisciplinarios desarrollados fuera de los cursos habituales.
 
-> Próximamente publicaré aquí artículos técnicos, ensayos académicos, trabajos meritorios y proyectos de otras disciplinas.
+> Próximamente publicaré aquí artículos técnicos, trabajos meritorios y proyectos de otras disciplinas.
 
 {% comment %}
 PLANTILLA PARA ARTÍCULOS, TRABAJOS MERITORIOS Y PROYECTOS INTERDISCIPLINARIOS

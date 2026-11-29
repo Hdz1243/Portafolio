@@ -30,7 +30,6 @@ Actualmente soy estudiante de primer semestre; formo parte de la comunidad Semil
 Me interesan mucho las matemáticas y la tecnología (razón por la cual elegí la carrera de Ingeniería en Inteligencia Artificial). Desde primaria participé en diversos concursos a nivel nacional e internacional, como la OMMEB, IMC, OMM e IMO (la olimpiada de matemáticas más prestigiosa a nivel internacional). En mi tiempo libre me gusta jugar billar, tenis de mesa o ajedrez.
 
 </div>
-</div>
 
 ## Datos de Contacto
 
