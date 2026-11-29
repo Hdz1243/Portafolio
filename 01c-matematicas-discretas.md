@@ -16,12 +16,487 @@ permalink: /proyectos/semestre-1/matematicas-discretas/
 ## Lógica y Matemáticas Discretas
 
 * **Repositorio:** [https://github.com/Hdz1243/Logica](https://github.com/Hdz1243/Logica)
-* **Descripción:** *Ejercicios de la clase de Lógica y Matemáticas Discretas*
+* **Proyecto Final (MDP):** [https://github.com/Hdz1243/Logica/tree/main/Proyecto](https://github.com/Hdz1243/Logica/tree/main/Proyecto)
+* **Descripción:** *Ejercicios y proyecto final de la clase de Lógica y Matemáticas Discretas*
 * **Licencia:** GNU General Public License v3.0 (GPL-3.0)
 
 </div>
 
-## 1. Búsqueda de rutas en el Metro CDMX con BFS (`BFS Estaciones CDMX.py`)
+## Proyecto Final: Rutas Óptimas en el Metro CDMX con MDP (`MDP Ideal.py` y `MDP Realista.py`)
+
+<div class="portfolio-card portfolio-card--accent" markdown="1">
+
+<span class="portfolio-badge">Procesos de Decisión de Markov · Iteración de Valor · NetworkX · Pandas</span>
+
+### Descripción del proyecto
+
+El proyecto final en [`Logica/Proyecto`](https://github.com/Hdz1243/Logica/tree/main/Proyecto) modela la red del Metro de la Ciudad de México como un **Proceso de Decisión de Markov (MDP)** resuelto mediante **iteración de valor (Value Iteration)** para calcular la política óptima de navegación desde cualquier estación de origen hasta un destino dado, utilizando datos reales de longitud de interestaciones ([`metro.csv`](https://github.com/Hdz1243/Logica/blob/main/Proyecto/metro.csv)) y afluencia por estación ([`afluencia.csv`](https://github.com/Hdz1243/Logica/blob/main/Proyecto/afluencia.csv)).
+
+#### Comparación de modelos
+
+1. **Caso Ideal ([`MDP Ideal.py`](https://github.com/Hdz1243/Logica/blob/main/Proyecto/MDP%20Ideal.py)):** Asigna a cada conexión una recompensa negativa normalizada por distancia (`-distancia / 2206`) con transición determinista (`1`), valor objetivo `V[destino] = 100`, factor de descuento `gamma = 0.99` y tolerancia `epsilon = 0.00001`. Calcula los valores esperados `V[s]`, extrae la ruta óptima y genera la visualización del grafo con los colores oficiales de cada línea.
+2. **Caso Realista ([`MDP Realista.py`](https://github.com/Hdz1243/Logica/blob/main/Proyecto/MDP%20Realista.py)):** Incorpora la afluencia de cada estación desde [`afluencia.csv`](https://github.com/Hdz1243/Logica/blob/main/Proyecto/afluencia.csv) para estimar el tiempo de espera (`lambda_s = afluencia * 5.3 / (312 * 6000)`, `t_espera = 2 * (1 + 1.5 * (lambda_s / 20)**2)`) y la probabilidad de transición estocástica (`transicion = 1 / t_espera`). En cada paso de Bellman pondera la probabilidad de avanzar a la siguiente estación frente a la probabilidad de permanecer esperando, evitando estaciones altamente congestionadas.
+
+<div class="project-meta" markdown="1">
+
+**Código:** [`MDP Ideal.py`](https://github.com/Hdz1243/Logica/blob/main/Proyecto/MDP%20Ideal.py) · [`MDP Realista.py`](https://github.com/Hdz1243/Logica/blob/main/Proyecto/MDP%20Realista.py) · **Datos CSV:** [`metro.csv`](https://github.com/Hdz1243/Logica/blob/main/Proyecto/metro.csv) · [`afluencia.csv`](https://github.com/Hdz1243/Logica/blob/main/Proyecto/afluencia.csv)
+
+</div>
+
+<details class="code-panel" markdown="1">
+<summary>Ver código fuente completo: <code>MDP Ideal.py</code></summary>
+
+```python
+#Importamos las librerías relevantes
+import matplotlib.pyplot as plt
+import networkx as nx
+import pandas as pd
+
+#Creamos el grafo
+G = nx.Graph()
+metro_cdmx = {
+    "Línea 1": [
+        "Pantitlán", "Zaragoza", "Gómez Farías", "Boulevard Puerto Aéreo",
+        "Balbuena", "Moctezuma", "San Lázaro", "Candelaria", "Merced",
+        "Pino Suárez", "Isabel la Católica", "Salto del Agua", "Balderas",
+        "Cuauhtémoc", "Insurgentes", "Sevilla", "Chapultepec", "Juanacatlán",
+        "Tacubaya", "Observatorio"
+    ],
+    "Línea 2": [
+        "Cuatro Caminos", "Panteones", "Tacuba", "Cuitláhuac", "Popotla",
+        "Colegio Militar", "Normal", "San Cosme", "Revolución", "Hidalgo",
+        "Bellas Artes", "Allende", "Zócalo", "Pino Suárez",
+        "San Antonio Abad", "Chabacano", "Viaducto", "Xola", "Villa de Cortés",
+        "Nativitas", "Portales", "Ermita", "General Anaya", "Tasqueña"
+    ],
+    "Línea 3": [
+        "Indios Verdes", "Deportivo 18 de Marzo", "Potrero", "La Raza",
+        "Tlatelolco", "Guerrero", "Hidalgo", "Juárez", "Balderas",
+        "Niños Héroes", "Hospital General", "Centro Médico",
+        "Etiopía/Plaza de la Transparencia", "Eugenia", "División del Norte",
+        "Zapata", "Coyoacán", "Viveros/Derechos Humanos",
+        "Miguel Ángel de Quevedo", "Copilco", "Universidad"
+    ],
+    "Línea 4": [
+        "Martín Carrera", "Talismán", "Bondojito", "Consulado",
+        "Canal del Norte", "Morelos", "Candelaria", "Fray Servando",
+        "Jamaica", "Santa Anita"
+    ],
+    "Línea 5": [
+        "Pantitlán", "Hangares", "Terminal Aérea", "Oceanía", "Aragón",
+        "Eduardo Molina", "Consulado", "Valle Gómez", "Misterios", "La Raza",
+        "Autobuses del Norte", "Instituto del Petróleo", "Politécnico"
+    ],
+    "Línea 6": [
+        "El Rosario", "Tezozómoc", "Azcapotzalco",
+        "Ferrería", "Norte 45", "Vallejo",
+        "Instituto del Petróleo", "Lindavista", "Deportivo 18 de Marzo",
+        "La Villa – Basílica", "Martín Carrera"
+    ],
+    "Línea 7": [
+        "El Rosario", "Aquíles Serdán", "Camarones", "Refinería", "Tacuba",
+        "San Joaquín", "Polanco", "Auditorio", "Constituyentes", "Tacubaya",
+        "San Pedro de los Pinos", "San Antonio", "Mixcoac",
+        "Barranca del Muerto"
+    ],
+    "Línea 8": [
+        "Garibaldi", "Bellas Artes", "San Juan de Letrán",
+        "Salto del Agua", "Doctores", "Obrera", "Chabacano", "La Viga",
+        "Santa Anita", "Coyuya", "Iztacalco", "Apatlaco", "Aculco",
+        "Escuadrón 201", "Atlalilco", "Iztapalapa", "Cerro de la Estrella",
+        "UAM I", "Constitución de 1917"
+    ],
+    "Línea 9": [
+        "Tacubaya", "Patriotismo", "Chilpancingo", "Centro Médico",
+        "Lázaro Cardenas", "Chabacano", "Jamaica", "Mixiuhca", "Velódromo",
+        "Ciudad Deportiva", "Puebla", "Pantitlán"
+    ],
+    "Línea A": [
+        "Pantitlán", "Agrícola Oriental", "Canal de San Juan", "Tepalcates",
+        "Guelatao", "Peñón Viejo", "Acatitla", "Santa Marta", "Los Reyes",
+        "La Paz"
+    ],
+    "Línea B": [
+        "Buenavista", "Guerrero", "Garibaldi", "Lagunilla", "Tepito",
+        "Morelos", "San Lázaro", "Ricardo Flores Magón", "Romero Rubio",
+        "Oceanía", "Deportivo Oceanía", "Bosques de Aragón", "Villa de Aragón",
+        "Nezahualcóyotl", "Impulsora", "Río de los Remedios", "Múzquiz",
+        "Ecatepec", "Olímpica", "Plaza Aragón", "Ciudad Azteca"
+    ],
+    "Línea 12": [
+        "Mixcoac", "Insurgentes Sur", "Hospital 20 de Noviembre", "Zapata",
+        "Parque de los Venados", "Eje Central", "Ermita", "Mexicaltzingo",
+        "Atlalilco", "Culhuacán", "San Andrés Tomatlán", "Lomas Estrella",
+        "Calle 11", "Periférico Oriente", "Tezonco", "Olivos", "Nopalera",
+        "Zapotitlán", "Tlaltenco", "Tláhuac"
+    ]
+}
+
+for linea, estaciones in metro_cdmx.items():
+    nx.add_path(G, estaciones, linea=linea)
+
+#Añadimos las distancias entre estaciones con ayuda del archivo
+df_distancias = pd.read_csv('metro.csv')
+#Iteramos fila por fila, utilizando a index para ello
+#Row sirve para extraer datos puntuales
+for index,row in df_distancias.iterrows():
+  #Extraemos los datos relevantes del excel
+  origen = row['Origen']
+  destino = row['Destino']
+  distancia = row['Longitud de interestación']
+  if G.has_edge(origen, destino):
+    G[origen][destino]['distancia'] = distancia
+    #Normalizamos la recompensa
+    G[origen][destino]['recompensa'] = -distancia/2206
+    G[origen][destino]['transicion'] = 1
+
+gamma = 0.99
+epsilon = 0.00001
+def mdp(G, destino):
+  #Al inicio todo vale 0
+  V = {estacion: 0 for estacion in G.nodes()}
+  V[destino] = 100
+  while True:
+    delta = 0
+    for estacion in G.nodes():
+      if estacion == destino:
+        continue
+      valor = V[estacion]
+      valores_esperados = []
+      for vecino in G.neighbors(estacion):
+        recompensa = G[estacion][vecino]['recompensa']
+        valor_accion = recompensa + gamma * V[vecino]
+        valores_esperados.append(valor_accion)
+      if valores_esperados:
+        V[estacion] = max(valores_esperados)
+      delta = max(delta, abs(valor - V[estacion]))
+    if delta < epsilon:
+      break
+  politica = {}
+  for estacion in G.nodes():
+    if estacion == destino:
+      politica[estacion] = 'Destino'
+      continue
+    mejor_accion = None
+    mejor_valor = float('-inf')
+    for vecino in G.neighbors(estacion):
+      recompensa = G[estacion][vecino]['recompensa']
+      valor = recompensa + gamma * V[vecino]
+      if valor > mejor_valor:
+        mejor_valor = valor
+        mejor_accion = vecino
+    politica[estacion] = mejor_accion
+  return V, politica
+
+#Le pedimos al usuario la ruta a calcular
+inicio = input("Ingrese la estación de inicio: \n")
+destino = input("Ingrese la estación de destino: \n")
+
+#Guardamos los valores y la politica del MDP
+V, politica = mdp(G, destino)
+
+ruta = [inicio]
+actual = inicio
+#Iteramos la politica hasta llegar al destino
+while(actual != destino):
+  actual = politica[actual]
+  ruta.append(actual)
+
+#Mostramos la ruta
+print(ruta)
+
+# Mostramos el mapa generado por el MDP
+plt.figure(figsize=(24, 18))
+pos = nx.kamada_kawai_layout(G)
+
+# 1. Definimos los colores de cada línea del metro
+colores_metro = {
+    "Línea 1": "#F04E98",  # Rosa
+    "Línea 2": "#005EB8",  # Azul
+    "Línea 3": "#AF9800",  # Verde olivo
+    "Línea 4": "#6BBBAE",  # Cian
+    "Línea 5": "#FFD100",  # Amarillo
+    "Línea 6": "#DA291C",  # Rojo
+    "Línea 7": "#E87722",  # Naranja
+    "Línea 8": "#009A44",  # Verde
+    "Línea 9": "#512F2E",  # Café
+    "Línea A": "#981D97",  # Morado
+    "Línea B": "#B1B3B3",  # Gris/Verde
+    "Línea 12": "#C99700"  # Dorado
+}
+
+# 2. Generamos la lista de colores extrayendo el dato "linea" de las aristas del grafo
+colores_aristas = [
+    colores_metro.get(G[u][v].get("linea"), "gray") for u, v in G.edges()
+]
+
+# 3. Dibujamos el grafo aplicando los colores a edge_color y haciendo las líneas más gruesas
+nx.draw(
+    G,
+    pos,
+    node_size=50,
+    node_color='lightblue',
+    edge_color=colores_aristas,
+    width=2.0  # <--- Agregamos grosor para que los colores se distingan bien
+)
+
+# 4. Dibujamos las etiquetas con los valores esperados del MDP
+labels = {node: f"{node}\n{V[node]:.1f}" for node in G.nodes()}
+nx.draw_networkx_labels(
+    G,
+    pos,
+    labels=labels,
+    font_size=7,
+    font_color='black'
+)
+
+plt.title("Valores Esperados del MDP", fontsize=20)
+plt.axis('off')
+plt.savefig('mdp_plot.png', dpi=300, bbox_inches='tight')
+plt.show()
+```
+
+</details>
+
+<details class="code-panel" markdown="1">
+<summary>Ver código fuente completo: <code>MDP Realista.py</code></summary>
+
+```python
+#Importamos las librerías relevantes
+import matplotlib.pyplot as plt
+import networkx as nx
+import pandas as pd
+
+#Creamos el grafo
+G = nx.Graph()
+metro_cdmx = {
+    "Línea 1": [
+        "Pantitlán", "Zaragoza", "Gómez Farías", "Boulevard Puerto Aéreo",
+        "Balbuena", "Moctezuma", "San Lázaro", "Candelaria", "Merced",
+        "Pino Suárez", "Isabel la Católica", "Salto del Agua", "Balderas",
+        "Cuauhtémoc", "Insurgentes", "Sevilla", "Chapultepec", "Juanacatlán",
+        "Tacubaya", "Observatorio"
+    ],
+    "Línea 2": [
+        "Cuatro Caminos", "Panteones", "Tacuba", "Cuitláhuac", "Popotla",
+        "Colegio Militar", "Normal", "San Cosme", "Revolución", "Hidalgo",
+        "Bellas Artes", "Allende", "Zócalo", "Pino Suárez",
+        "San Antonio Abad", "Chabacano", "Viaducto", "Xola", "Villa de Cortés",
+        "Nativitas", "Portales", "Ermita", "General Anaya", "Tasqueña"
+    ],
+    "Línea 3": [
+        "Indios Verdes", "Deportivo 18 de Marzo", "Potrero", "La Raza",
+        "Tlatelolco", "Guerrero", "Hidalgo", "Juárez", "Balderas",
+        "Niños Héroes", "Hospital General", "Centro Médico",
+        "Etiopía/Plaza de la Transparencia", "Eugenia", "División del Norte",
+        "Zapata", "Coyoacán", "Viveros/Derechos Humanos",
+        "Miguel Ángel de Quevedo", "Copilco", "Universidad"
+    ],
+    "Línea 4": [
+        "Martín Carrera", "Talismán", "Bondojito", "Consulado",
+        "Canal del Norte", "Morelos", "Candelaria", "Fray Servando",
+        "Jamaica", "Santa Anita"
+    ],
+    "Línea 5": [
+        "Pantitlán", "Hangares", "Terminal Aérea", "Oceanía", "Aragón",
+        "Eduardo Molina", "Consulado", "Valle Gómez", "Misterios", "La Raza",
+        "Autobuses del Norte", "Instituto del Petróleo", "Politécnico"
+    ],
+    "Línea 6": [
+        "El Rosario", "Tezozómoc", "Azcapotzalco",
+        "Ferrería", "Norte 45", "Vallejo",
+        "Instituto del Petróleo", "Lindavista", "Deportivo 18 de Marzo",
+        "La Villa – Basílica", "Martín Carrera"
+    ],
+    "Línea 7": [
+        "El Rosario", "Aquíles Serdán", "Camarones", "Refinería", "Tacuba",
+        "San Joaquín", "Polanco", "Auditorio", "Constituyentes", "Tacubaya",
+        "San Pedro de los Pinos", "San Antonio", "Mixcoac",
+        "Barranca del Muerto"
+    ],
+    "Línea 8": [
+        "Garibaldi", "Bellas Artes", "San Juan de Letrán",
+        "Salto del Agua", "Doctores", "Obrera", "Chabacano", "La Viga",
+        "Santa Anita", "Coyuya", "Iztacalco", "Apatlaco", "Aculco",
+        "Escuadrón 201", "Atlalilco", "Iztapalapa", "Cerro de la Estrella",
+        "UAM I", "Constitución de 1917"
+    ],
+    "Línea 9": [
+        "Tacubaya", "Patriotismo", "Chilpancingo", "Centro Médico",
+        "Lázaro Cardenas", "Chabacano", "Jamaica", "Mixiuhca", "Velódromo",
+        "Ciudad Deportiva", "Puebla", "Pantitlán"
+    ],
+    "Línea A": [
+        "Pantitlán", "Agrícola Oriental", "Canal de San Juan", "Tepalcates",
+        "Guelatao", "Peñón Viejo", "Acatitla", "Santa Marta", "Los Reyes",
+        "La Paz"
+    ],
+    "Línea B": [
+        "Buenavista", "Guerrero", "Garibaldi", "Lagunilla", "Tepito",
+        "Morelos", "San Lázaro", "Ricardo Flores Magón", "Romero Rubio",
+        "Oceanía", "Deportivo Oceanía", "Bosques de Aragón", "Villa de Aragón",
+        "Nezahualcóyotl", "Impulsora", "Río de los Remedios", "Múzquiz",
+        "Ecatepec", "Olímpica", "Plaza Aragón", "Ciudad Azteca"
+    ],
+    "Línea 12": [
+        "Mixcoac", "Insurgentes Sur", "Hospital 20 de Noviembre", "Zapata",
+        "Parque de los Venados", "Eje Central", "Ermita", "Mexicaltzingo",
+        "Atlalilco", "Culhuacán", "San Andrés Tomatlán", "Lomas Estrella",
+        "Calle 11", "Periférico Oriente", "Tezonco", "Olivos", "Nopalera",
+        "Zapotitlán", "Tlaltenco", "Tláhuac"
+    ]
+}
+
+for linea, estaciones in metro_cdmx.items():
+    nx.add_path(G, estaciones, linea=linea)
+
+#Añadimos las distancias entre estaciones con ayuda del archivo
+df_distancias = pd.read_csv('metro.csv')
+#Iteramos fila por fila, utilizando a index para ello
+#Row sirve para extraer datos puntuales
+for index,row in df_distancias.iterrows():
+  #Extraemos los datos relevantes del excel
+  origen = row['Origen']
+  destino = row['Destino']
+  distancia = row['Longitud de interestación']
+  if G.has_edge(origen, destino):
+    G[origen][destino]['distancia'] = distancia
+    #Normalizamos la recompensa
+    G[origen][destino]['recompensa'] = -distancia/2206
+
+#Leemos el archivo con los datos de afluencia
+df_afluencia = pd.read_csv('afluencia.csv')
+for index,row in df_afluencia.iterrows():
+  #Extraemos la afluencia de cada estacion
+  estacion = row['Estación']
+  afluencia = row['Afluencia']
+  if estacion in G:
+    #Aplicamos las formulas para realizar una estimacion de la probabilidad de transicion
+    lambda_s = afluencia*5.3/(312*6000)
+    t_espera = 2*(1+1.5*(lambda_s/20)**2)
+    transicion = 1/t_espera
+    G.nodes[estacion]['transicion'] = transicion
+
+
+gamma = 0.99
+epsilon = 0.00001
+def mdp(G, destino):
+  #Al inicio todo vale 0
+  V = {estacion: 0 for estacion in G.nodes()}
+  V[destino] = 100
+  while True:
+    delta = 0
+    for estacion in G.nodes():
+      if estacion == destino:
+        continue
+      valor_actual = V[estacion]
+      valores_esperados = []
+      for vecino in G.neighbors(estacion):
+        recompensa = G[estacion][vecino]['recompensa']
+        probabilidad = G.nodes[estacion]['transicion']
+        valor_exito = recompensa + gamma * V[vecino]
+        valor_fracaso = 0 + gamma * valor_actual
+        valor_accion = (probabilidad * valor_exito) + ((1 - probabilidad) * valor_fracaso)
+        valores_esperados.append(valor_accion)
+      if valores_esperados:
+        V[estacion] = max(valores_esperados)
+      delta = max(delta, abs(valor_actual - V[estacion]))
+    if delta < epsilon:
+      break
+  politica = {}
+  for estacion in G.nodes():
+    if estacion == destino:
+      politica[estacion] = 'Destino'
+      continue
+    mejor_accion = None
+    mejor_valor = float('-inf')
+    for vecino in G.neighbors(estacion):
+      recompensa = G[estacion][vecino]['recompensa']
+      probabilidad = G.nodes[estacion]['transicion']
+      valor_exito = recompensa + gamma * V[vecino]
+      valor_fracaso = 0 + gamma * V[estacion]
+      valor = (probabilidad * valor_exito) + ((1 - probabilidad) * valor_fracaso)
+      if valor > mejor_valor:
+        mejor_valor = valor
+        mejor_accion = vecino
+    politica[estacion] = mejor_accion
+  return V, politica
+
+#Le pedimos al usuario la ruta a calcular
+inicio = input("Ingrese la estación de inicio: \n")
+destino = input("Ingrese la estación de destino: \n")
+
+#Guardamos los valores y la politica del MDP
+V, politica = mdp(G, destino)
+
+ruta = [inicio]
+actual = inicio
+#Iteramos la politica hasta llegar al destino
+while(actual != destino):
+  actual = politica[actual]
+  ruta.append(actual)
+
+#Mostramos la ruta
+print(ruta)
+
+# Mostramos el mapa generado por el MDP
+plt.figure(figsize=(24, 18))
+pos = nx.kamada_kawai_layout(G)
+
+# 1. Definimos los colores de cada línea del metro
+colores_metro = {
+    "Línea 1": "#F04E98",  # Rosa
+    "Línea 2": "#005EB8",  # Azul
+    "Línea 3": "#AF9800",  # Verde olivo
+    "Línea 4": "#6BBBAE",  # Cian
+    "Línea 5": "#FFD100",  # Amarillo
+    "Línea 6": "#DA291C",  # Rojo
+    "Línea 7": "#E87722",  # Naranja
+    "Línea 8": "#009A44",  # Verde
+    "Línea 9": "#512F2E",  # Café
+    "Línea A": "#981D97",  # Morado
+    "Línea B": "#B1B3B3",  # Gris/Verde
+    "Línea 12": "#C99700"  # Dorado
+}
+
+# 2. Generamos la lista de colores extrayendo el dato "linea" de las aristas del grafo
+colores_aristas = [
+    colores_metro.get(G[u][v].get("linea"), "gray") for u, v in G.edges()
+]
+
+# 3. Dibujamos el grafo aplicando los colores a edge_color y haciendo las líneas más gruesas
+nx.draw(
+    G,
+    pos,
+    node_size=50,
+    node_color='lightblue',
+    edge_color=colores_aristas,
+    width=2.0  # <--- Agregamos grosor para que los colores se distingan bien
+)
+
+# 4. Dibujamos las etiquetas con los valores esperados del MDP
+labels = {node: f"{node}\n{V[node]:.1f}" for node in G.nodes()}
+nx.draw_networkx_labels(
+    G,
+    pos,
+    labels=labels,
+    font_size=7,
+    font_color='black'
+)
+
+plt.title("Valores Esperados del MDP", fontsize=20)
+plt.axis('off')
+plt.savefig('mdp_plot.png', dpi=300, bbox_inches='tight')
+plt.show()
+```
+
+</details>
+
+</div>
+
+## Ejercicios de Clase
+
+### 1. Búsqueda de rutas en el Metro CDMX con BFS (`BFS Estaciones CDMX.py`)
 
 <div class="portfolio-card" markdown="1">
 
@@ -159,7 +634,7 @@ print(ruta[::-1])
 
 </div>
 
-## 2. Visualización de la red del Metro CDMX (`Estaciones CDMX.py`)
+### 2. Visualización de la red del Metro CDMX (`Estaciones CDMX.py`)
 
 <div class="portfolio-card" markdown="1">
 
@@ -319,7 +794,7 @@ plt.show()
 
 </div>
 
-## 3. Ejercicios de Recursión y Combinatoria (`Ejercicios Recursiones.py`)
+### 3. Ejercicios de Recursión y Combinatoria (`Ejercicios Recursiones.py`)
 
 <div class="portfolio-card" markdown="1">
 

@@ -51,11 +51,11 @@ Proyecto final desarrollado en lenguaje C: simulador interactivo de pagos e inte
 
 <div class="portfolio-card portfolio-card--accent" markdown="1">
 
-<span class="portfolio-badge portfolio-badge--accent">Python · Grafos y Recursión</span>
+<span class="portfolio-badge portfolio-badge--accent">Python · MDP, Grafos y Recursión</span>
 
 ## [Matemáticas Discretas]({{ '/proyectos/semestre-1/matematicas-discretas/' | relative_url }})
 
-Modelado de la red del Metro de la CDMX como grafo con `NetworkX`, búsqueda de rutas mínimas mediante BFS y ejercicios de recursión (DFS y combinatoria).
+Proyecto final de optimización de rutas en el Metro CDMX mediante **Procesos de Decisión de Markov (MDP)** (caso ideal y caso realista con afluencia), además de modelado con `NetworkX`, búsqueda BFS y ejercicios de recursión.
 
 <div class="project-meta" markdown="1">
 
