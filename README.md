@@ -1,141 +1,40 @@
-# Plantilla Just the Docs
+# Portafolio — Emiliano Hernández Barranco
 
-Esta es una **plantilla de documentación** basada en **Just the Docs** (Jekyll) para que tus alumnos puedan:
+Sitio web personal y portafolio técnico de **Emiliano Hernández Barranco**, estudiante de **Ingeniería en Inteligencia Artificial** en la Universidad Iberoamericana (IBERO CDMX), integrante del **Semillero Ibero** (IA y Cloud/Datos) y participante en olimpiadas nacionales e internacionales de matemáticas (OMMEB, IMC, OMM e IMO).
 
-- copiar un repositorio (Fork),
-- editar contenido en **Markdown**,
-- trabajar **en línea con GitHub Codespaces** (sin instalar nada),
-- publicar su sitio en **GitHub Pages**,
-- y mantener una estructura y estilos consistentes (logo/colores/footer).
+**Sitio publicado:** [https://hdz1243.github.io/Portafolio/](https://hdz1243.github.io/Portafolio/)
 
 ---
 
-## Requisitos
+## Secciones del Portafolio
 
-- Cuenta de **GitHub** (gratuita).
-- Permiso para usar **GitHub Pages** y **Codespaces** (según tu cuenta/organización).
-
-> En este curso trabajamos **solo con GitHub Pages + Codespaces**. No es necesario instalar Ruby/Jekyll localmente.
-
----
-
-## Inicio rápido: Fork + Codespaces + GitHub Pages
-
-### 1) Copia el repositorio (Fork)
-
-1. Abre el repositorio base (el que te comparte el profesor).
-2. Clic en **Fork** → **Create fork**.
-3. Revisa que estés en tu repositorio (debe estar bajo tu usuario u organización).
+- **Inicio (`index.md`):** Panel Bento en modo oscuro con presentación, logros destacados y selector interactivo de proyectos por semestre (`01`–`08`).
+- **Proyectos por semestre (`01-proyectos.md`):** Documentación técnica, algoritmos y código fuente organizados a lo largo de los **8 semestres** de la licenciatura:
+  - **Primer Semestre (Completado):** *Pensamiento de Ingeniería* (Simulación Monte Carlo en Python), *Fundamentos de Programación* (Simulador de tarjetas de crédito en C) y *Matemáticas Discretas* (Rutas óptimas del Metro CDMX con MDP en Python/NetworkX).
+  - **Segundo Semestre (En curso):** Espacio activo para los desarrollos de la etapa actual.
+  - **Semestres 3–8:** Estructura preparada para futuras asignaturas.
+- **Acreditaciones (`02-acreditaciones.md`):** Certificaciones técnicas y constancias verificadas, incluyendo **Akamai Networking Fundamentals** (Coursera) con visor PDF integrado.
+- **Competencias (`03-competencias.md`):** Reconocimientos en el **Hackathon de IA para el Bien Común** (3.er lugar por equipos con **Tlalli**) y trayectoria en **Olimpiadas de Matemáticas**.
+- **Misceláneo (`03-miscelanea.md`):** Archivo de artículos técnicos, ensayos académicos, trabajos meritorios y proyectos interdisciplinarios.
 
 ---
 
-### 2) Abre el proyecto en Codespaces (sin instalar nada)
+## Arquitectura Técnica
 
-En tu repositorio:
+Este portafolio funciona con un tema **Jekyll personalizado** (sin dependencias de temas remotos) desplegado directamente en **GitHub Pages**:
 
-1. Clic en **Code** → pestaña **Codespaces** → **Create codespace on main**.
-2. Espera a que cargue VS Code en el navegador.
-
----
-
-### 3) Configura la URL en `_config.yml` (obligatorio)
-
-Abre `_config.yml` y ajusta:
-
-```yml
-url: "https://TU_USUARIO.github.io"
-baseurl: "/TU_REPO"
-```
-
-Ejemplo:
-
-- Usuario: `ana-ibero`
-- Repo: `documentacion-equipo-3`
-
-```yml
-url: "https://ana-ibero.github.io"
-baseurl: "/documentacion-equipo-3"
-```
-
-> Si `baseurl` no coincide con el nombre del repo, los enlaces/estilos pueden fallar.
+- **Diseño:** Dark Technical Bento Grid (`#0E1014` / `#161920` con acento IBERO Crimson `#E00034`) y resaltado de sintaxis GitHub-Dark (Rouge).
+- **Interactividad sin dependencias:** Selector de semestres `01`–`08`, búsqueda rápida (`Ctrl+K` / `Cmd+K`) alimentada por `search.json`, botones de copiado de código y navegación responsiva.
+- **Estructura principal:**
+  - `_layouts/` y `_includes/`: Plantillas base, barra de navegación, migas de pan y pie de página.
+  - `assets/css/main.css` y `assets/js/main.js`: Sistema de diseño e interactividad.
+  - `assets/files/` y `assets/img/`: Certificados PDF, comprobantes y recursos visuales.
+  - `*.md`: Contenido del portafolio en Markdown + Liquid.
 
 ---
 
-### 4) Haz tu primer cambio y súbelo (Commit + Push)
+## Contacto
 
-En Codespaces:
-
-1. Edita un archivo (por ejemplo `index.md`).
-2. Abre **Source Control** (ícono de rama).
-3. Escribe un mensaje y haz **Commit**.
-4. Haz **Sync Changes / Push**.
-
-Flujo esperado: **editar → commit → push → se ejecuta Actions → se publica Pages**.
-
----
-
-### 5) Activa GitHub Pages (solo una vez)
-
-En GitHub (en tu repositorio):
-
-1. **Settings** → **Pages**
-2. **Build and deployment**
-   - Source: **Deploy from a branch**
-   - Branch: `main`
-   - Folder: `/ (root)`
-3. Guarda.
-
-Tu URL quedará así:
-
-`https://TU_USUARIO.github.io/TU_REPO/`
-
----
-
-### 6) Verifica que ya se publicó (Actions)
-
-1. Ve a la pestaña **Actions**.
-2. Abre el workflow de Pages (por ejemplo “pages build and deployment”).
-3. Espera a que esté en **verde (success)**.
-4. Abre la URL desde **Settings → Pages**.
-
-Tip: si no ves cambios, fuerza recarga del navegador (hard refresh):
-- Windows: `Ctrl + F5`
-- macOS: `Cmd + Shift + R`
-
----
-
-## Dónde editar y dónde poner archivos
-
-- Contenido (páginas): archivos `*.md` en la raíz del repo.
-- Imágenes: `assets/img/`
-- PDFs u otros descargables: `assets/files/`
-- Videos MP4 (si los usas): `assets/videos/`
-
----
-
-## Contenido del mini-curso (dentro del sitio)
-
-- **Inicio**: `index.md`
-- **Tema 1 — Publicar en GitHub Pages**: `01-publicar-en-github-pages.md`
-- **Tema 2 — Estructura del repositorio**: `02-estructura-del-repo.md`
-- **Tema 3 — Escribir en Markdown**: `03-markdown.md`
-- **Tema 4 — Estilos y personalización visual**: `04-estilos.md`
-
----
-
-## Personalización rápida (logo/colores/footer)
-
-- Logo: `assets/img/logotipo.png`
-- Favicon: `assets/img/favicon.ico`
-- CSS: `assets/css/custom.css`
-- Head: `_includes/head_custom.html`
-- Footer: `_includes/footer_custom.html`
-
-> Recomendación para clase: conserva nombres y rutas, y solo reemplaza los archivos de imagen y los colores del CSS.
-
----
-
-## Licencia
-
-Define la licencia que usarás para el contenido (por ejemplo **MIT**, **CC BY 4.0**, etc.).  
-Este repositorio puede incluir ejemplos de licencia en el footer. Ajusta texto/enlaces según tu política del curso.
+- **Correo:** [emibarrancoh@gmail.com](mailto:emibarrancoh@gmail.com)
+- **GitHub:** [Hdz1243](https://github.com/Hdz1243)
+- **LinkedIn:** [Emiliano Hernández Barranco](https://www.linkedin.com/in/emiliano-hern%C3%A1ndez-barranco-64753b437/)

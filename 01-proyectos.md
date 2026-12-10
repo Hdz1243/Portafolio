@@ -14,7 +14,7 @@ En esta sección reúno los proyectos, prácticas y ejercicios desarrollados a l
 
 <div class="portfolio-card portfolio-card--accent" markdown="1">
 
-<span class="portfolio-badge portfolio-badge--accent">En curso · 3 materias</span>
+<span class="portfolio-badge portfolio-badge--accent">Completado · 3 materias</span>
 
 ## [Primer Semestre]({{ '/proyectos/semestre-1/' | relative_url }})
 
@@ -30,15 +30,15 @@ Proyectos iniciales de programación, simulación y estructuras discretas: **Pen
 
 </div>
 
-<div class="portfolio-card" markdown="1">
+<div class="portfolio-card portfolio-card--accent" markdown="1">
 
-<span class="portfolio-badge">Próximamente</span>
+<span class="portfolio-badge portfolio-badge--accent">En curso</span>
 
 ## [Segundo Semestre]({{ '/proyectos/semestre-2/' | relative_url }})
 
-Espacio reservado para los proyectos del segundo semestre de Ingeniería en Inteligencia Artificial.
+Semestre actualmente en curso en la licenciatura en Ingeniería en Inteligencia Artificial. Los proyectos, prácticas y código fuente de esta etapa se irán publicando conforme avancen las asignaturas.
 
-[Ver Segundo Semestre →]({{ '/proyectos/semestre-2/' | relative_url }})
+[Explorar Segundo Semestre →]({{ '/proyectos/semestre-2/' | relative_url }})
 
 </div>
 

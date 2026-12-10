@@ -8,9 +8,15 @@ permalink: /proyectos/semestre-2/
 
 # Segundo Semestre
 
-Esta página concentrará las prácticas y proyectos desarrollados en las materias del segundo semestre de Ingeniería en Inteligencia Artificial.
+<div class="portfolio-card portfolio-card--accent" markdown="1">
 
-> Próximamente publicaré aquí los proyectos correspondientes al segundo semestre.
+<span class="portfolio-badge portfolio-badge--accent">En curso</span>
+
+## Segundo Semestre en Curso
+
+Actualmente curso el **segundo semestre** de la licenciatura en **Ingeniería en Inteligencia Artificial** (IBERO CDMX). Conforme avancen las asignaturas, aquí se publicarán la documentación técnica, prácticas y repositorios de los proyectos desarrollados durante esta etapa.
+
+</div>
 
 {% comment %}
 PLANTILLA PARA ACTIVAR MATERIAS DEL SEGUNDO SEMESTRE

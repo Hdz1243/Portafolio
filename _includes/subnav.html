@@ -1,0 +1,21 @@
+{% unless page.url == '/' or page.url == '/index.html' %}
+  {% if page.parent %}
+    {% assign siblings = site.pages | where: "parent", page.parent | sort: "nav_order" %}
+    {% if siblings.size > 1 %}
+<nav class="sibling-tabs" aria-label="Secciones relacionadas">
+      {% for sibling in siblings %}
+  <a class="sibling-tab{% if sibling.url == page.url %} is-active{% endif %}" href="{{ sibling.url | relative_url }}"{% if sibling.url == page.url %} aria-current="page"{% endif %}>{{ sibling.title }}</a>
+      {% endfor %}
+</nav>
+    {% endif %}
+  {% elsif page.has_children %}
+    {% assign children = site.pages | where: "parent", page.title | sort: "nav_order" %}
+    {% if children.size > 0 %}
+<nav class="sibling-tabs" aria-label="Subsecciones">
+      {% for child in children %}
+  <a class="sibling-tab" href="{{ child.url | relative_url }}">{{ child.title }}</a>
+      {% endfor %}
+</nav>
+    {% endif %}
+  {% endif %}
+{% endunless %}

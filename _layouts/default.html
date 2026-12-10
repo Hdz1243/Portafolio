@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E1014">
+  <meta name="color-scheme" content="dark">
+  {% include head_custom.html %}
+</head>
+<body>
+  {% assign is_home = false %}
+  {% if page.url == '/' or page.url == '/index.html' %}
+    {% assign is_home = true %}
+  {% endif %}
+
+  <a class="sr-only" href="#main-content">Saltar al contenido principal</a>
+
+  {% include navbar.html %}
+
+  <main id="main-content" class="page-shell{% if is_home %} page-shell--home{% endif %}">
+    {% if is_home %}
+      {{ content }}
+    {% else %}
+      {% include breadcrumbs.html %}
+      {% include subnav.html %}
+      <article class="page-article">
+        {{ content }}
+      </article>
+    {% endif %}
+  </main>
+
+  {% include footer_custom.html %}
+
+  <div id="search-modal" class="search-modal" data-search-url="{{ '/search.json' | relative_url }}" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-modal__backdrop" data-search-close></div>
+    <div class="search-modal__dialog">
+      <div class="search-modal__header">
+        <span id="search-modal-title" class="sr-only">Buscar en el portafolio</span>
+        <input id="search-input" class="search-modal__input" type="search" placeholder="Buscar proyectos, materias, certificaciones..." autocomplete="off" spellcheck="false">
+        <button type="button" class="search-modal__close" data-search-close aria-label="Cerrar búsqueda">ESC</button>
+      </div>
+      <ul id="search-results" class="search-modal__results" role="listbox"></ul>
+      <div class="search-modal__footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> abrir</span>
+        <span><kbd>Esc</kbd> cerrar</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

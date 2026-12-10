@@ -1,0 +1,27 @@
+{% unless page.url == '/' or page.url == '/index.html' %}
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <a href="{{ '/' | relative_url }}">Inicio</a>
+  {% if page.grand_parent %}
+    {% assign gp_page = site.pages | where: "title", page.grand_parent | first %}
+    <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+    {% if gp_page %}
+      <a href="{{ gp_page.url | relative_url }}">{{ gp_page.title }}</a>
+    {% else %}
+      <span>{{ page.grand_parent }}</span>
+    {% endif %}
+  {% endif %}
+  {% if page.parent %}
+    {% assign parent_page = site.pages | where: "title", page.parent | first %}
+    <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+    {% if parent_page %}
+      <a href="{{ parent_page.url | relative_url }}">{{ parent_page.title }}</a>
+    {% else %}
+      <span>{{ page.parent }}</span>
+    {% endif %}
+  {% endif %}
+  {% if page.title %}
+    <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+    <span class="breadcrumbs__current" aria-current="page">{{ page.title }}</span>
+  {% endif %}
+</nav>
+{% endunless %}

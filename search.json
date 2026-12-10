@@ -1,0 +1,23 @@
+---
+layout: null
+---
+[
+{%- assign first_item = true -%}
+{%- for p in site.pages -%}
+  {%- if p.title and p.nav_exclude != true and p.url != '/search.json' -%}
+    {%- unless first_item -%},{%- endunless -%}
+    {%- assign first_item = false -%}
+    {%- assign p_url = p.url | relative_url -%}
+    {%- assign p_parent = p.parent | default: "" -%}
+    {%- assign p_grand_parent = p.grand_parent | default: "" -%}
+    {%- assign p_excerpt = p.content | strip_html | normalize_whitespace | truncate: 180 -%}
+  {
+    "title": {{ p.title | jsonify }},
+    "url": {{ p_url | jsonify }},
+    "parent": {{ p_parent | jsonify }},
+    "grand_parent": {{ p_grand_parent | jsonify }},
+    "excerpt": {{ p_excerpt | jsonify }}
+  }
+  {%- endif -%}
+{%- endfor -%}
+]

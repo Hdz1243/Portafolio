@@ -23,7 +23,7 @@ Curso en l√≠nea autorizado por **Akamai Technologies, Inc.** e impartido a trav√
 
 [Ver / Descargar certificado (PDF)]({{ '/assets/files/akamai-networking-fundamentals.pdf' | relative_url }})
 
-<iframe src="{{ '/assets/files/akamai-networking-fundamentals.pdf' | relative_url }}" width="100%" height="560" title="Certificado Akamai - Networking Fundamentals" style="border: 1px solid #E2E8F0; border-radius: 8px; margin-top: 0.75rem;"></iframe>
+<iframe src="{{ '/assets/files/akamai-networking-fundamentals.pdf' | relative_url }}" width="100%" height="560" title="Certificado Akamai - Networking Fundamentals" class="pdf-embed"></iframe>
 
 </div>
 

@@ -22,6 +22,6 @@ Participación por equipos en la categoría de **IA para el Medio Ambiente** con
 
 [Ver / Descargar comprobante (PDF)]({{ '/assets/files/comprobante-hackathon-tlali.pdf' | relative_url }})
 
-<iframe src="{{ '/assets/files/comprobante-hackathon-tlali.pdf' | relative_url }}" width="100%" height="620" title="Comprobante Hackathon de IA para el Bien Común - Proyecto Tlalli" style="border: 1px solid #E2E8F0; border-radius: 8px; margin-top: 0.75rem;"></iframe>
+<iframe src="{{ '/assets/files/comprobante-hackathon-tlali.pdf' | relative_url }}" width="100%" height="620" title="Comprobante Hackathon de IA para el Bien Común - Proyecto Tlalli" class="pdf-embed"></iframe>
 
 </div>
